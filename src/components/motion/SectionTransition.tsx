@@ -1,7 +1,7 @@
 "use client";
 
-import { ReactNode, useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { ReactNode } from "react";
+import { motion } from "framer-motion";
 
 interface SectionTransitionProps {
   children: ReactNode;
@@ -13,7 +13,7 @@ interface SectionTransitionProps {
 const EASE_EXPO = [0.16, 1, 0.32, 1] as const;
 
 /**
- * Cinematic section wrapper with scroll-linked progression and animated red divider line.
+ * GPU-composited section transition with animated red horizontal divider line.
  */
 export function SectionTransition({
   children,
@@ -21,20 +21,13 @@ export function SectionTransition({
   className = "",
   showDivider = true,
 }: SectionTransitionProps) {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "start 0.8"],
-  });
-
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.55, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [24, 0]);
-
   return (
     <motion.section
-      ref={ref}
       id={id}
-      style={{ opacity, y }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.75, ease: EASE_EXPO }}
       className={`relative py-24 md:py-32 ${className}`}
     >
       {showDivider && (
@@ -45,7 +38,7 @@ export function SectionTransition({
               initial={{ scaleX: 0, originX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 1.0, ease: EASE_EXPO }}
+              transition={{ duration: 0.9, ease: EASE_EXPO }}
             />
           </div>
         </div>

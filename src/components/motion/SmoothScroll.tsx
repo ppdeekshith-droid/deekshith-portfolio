@@ -1,37 +1,19 @@
 "use client";
 
-import { useEffect, ReactNode } from "react";
-import Lenis from "lenis";
+import { ReactNode, useEffect } from "react";
 
 interface SmoothScrollProps {
   children: ReactNode;
 }
 
 /**
- * Provides smooth inertial scrolling on desktop while preserving native touch behavior on mobile.
+ * Uses native browser hardware-composited smooth scrolling to avoid JS scroll-jacking lag.
  */
 export function SmoothScroll({ children }: SmoothScrollProps) {
   useEffect(() => {
-    const isTouch = window.matchMedia("(pointer: coarse)").matches;
-    if (isTouch) return;
-
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
-    let rafId = 0;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-
-    rafId = requestAnimationFrame(raf);
-
+    document.documentElement.style.scrollBehavior = "smooth";
     return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
+      document.documentElement.style.scrollBehavior = "";
     };
   }, []);
 

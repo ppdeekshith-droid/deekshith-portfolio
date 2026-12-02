@@ -203,7 +203,7 @@ export function HeroSection() {
               initial={{ opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.75, delay: 0.95, ease: EASE_EXPO }}
-              className="p-4 rounded-xl bg-[#0b0b12]/85 backdrop-blur-md border border-white/10 hover:border-red-500/45 transition-colors duration-300"
+              className="p-4 rounded-xl bg-[#0b0b12]/95 border border-white/10 hover:border-red-500/45 transition-colors duration-300"
             >
               <div className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-zinc-400 mb-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444]" />
@@ -222,7 +222,7 @@ export function HeroSection() {
               initial={{ opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.75, delay: 1.1, ease: EASE_EXPO }}
-              className="p-4 rounded-xl bg-[#0b0b12]/85 backdrop-blur-md border border-white/10 hover:border-purple-500/45 transition-colors duration-300"
+              className="p-4 rounded-xl bg-[#0b0b12]/95 border border-white/10 hover:border-purple-500/45 transition-colors duration-300"
             >
               <div className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-zinc-400 mb-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
