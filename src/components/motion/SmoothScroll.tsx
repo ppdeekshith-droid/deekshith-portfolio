@@ -7,10 +7,18 @@ interface SmoothScrollProps {
 }
 
 /**
- * Uses native browser hardware-composited smooth scrolling to avoid JS scroll-jacking lag.
+ * Uses native hardware-composited smooth scrolling and resets scroll to the starting page on refresh.
  */
 export function SmoothScroll({ children }: SmoothScrollProps) {
   useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+
     document.documentElement.style.scrollBehavior = "smooth";
     return () => {
       document.documentElement.style.scrollBehavior = "";
