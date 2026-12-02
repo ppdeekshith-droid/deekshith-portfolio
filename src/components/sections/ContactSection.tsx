@@ -87,9 +87,18 @@ export function ContactSection() {
         <RevealOnScroll delay={0.35} duration={0.7} y={12}>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a
+              href="https://degitex.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-interactive
+              className="font-mono text-xs px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 hover:border-red-500/40 text-zinc-300 hover:text-white transition-colors"
+            >
+              degitex.in
+            </a>
+            <a
               href="https://shadowcast.in"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               data-interactive
               className="font-mono text-xs px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 hover:border-red-500/40 text-zinc-300 hover:text-white transition-colors"
             >

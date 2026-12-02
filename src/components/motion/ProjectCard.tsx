@@ -92,14 +92,14 @@ export function ProjectCard({
             ))}
           </div>
 
-          <div className="pt-2">
+          <div className="pt-2 relative z-30">
             {href ? (
               <a
                 href={href}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 data-interactive
-                className="inline-flex items-center gap-2 font-mono text-xs tracking-wider uppercase text-white px-5 py-3 rounded-lg bg-red-600/90 hover:bg-red-500 border border-red-400/30 shadow-lg shadow-red-600/20 transition-all duration-300 group/btn"
+                className="relative z-30 inline-flex items-center gap-2 font-mono text-xs tracking-wider uppercase text-white px-5 py-3 rounded-lg bg-red-600/90 hover:bg-red-500 border border-red-400/30 shadow-lg shadow-red-600/20 transition-all duration-300 group/btn"
               >
                 <span>{linkLabel}</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
