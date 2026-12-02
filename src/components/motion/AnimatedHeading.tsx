@@ -14,7 +14,8 @@ interface AnimatedHeadingProps {
 const EASE_EXPO = [0.16, 1, 0.32, 1] as const;
 
 /**
- * Character-by-character staggered heading reveal with smooth masked upward entrance.
+ * Character-by-character staggered heading reveal grouped by word
+ * so words never break mid-word across lines.
  */
 export function AnimatedHeading({
   text,
@@ -25,7 +26,7 @@ export function AnimatedHeading({
   as = "h2",
 }: AnimatedHeadingProps) {
   const Tag = motion[as];
-  const characters = Array.from(text);
+  const words = text.split(" ");
 
   const containerVariants = {
     hidden: {},
@@ -62,14 +63,21 @@ export function AnimatedHeading({
       viewport={onMount ? undefined : { once: true, amount: 0.35 }}
       aria-label={text}
     >
-      {characters.map((char, idx) => (
+      {words.map((word, wIdx) => (
         <span
-          key={`${char}-${idx}`}
-          className="inline-block overflow-hidden align-bottom"
+          key={`${word}-${wIdx}`}
+          className="inline-block whitespace-nowrap mr-[0.26em] last:mr-0"
         >
-          <motion.span variants={charVariants} className="inline-block">
-            {char === " " ? "\u00A0" : char}
-          </motion.span>
+          {Array.from(word).map((char, cIdx) => (
+            <span
+              key={`${char}-${cIdx}`}
+              className="inline-block overflow-hidden align-bottom"
+            >
+              <motion.span variants={charVariants} className="inline-block">
+                {char}
+              </motion.span>
+            </span>
+          ))}
         </span>
       ))}
     </Tag>

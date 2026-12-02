@@ -64,7 +64,7 @@ export function HeroSection() {
                   onMount
                   delay={0.58}
                   stagger={0.03}
-                  className="font-editorial text-4xl sm:text-5xl xl:text-[54px] font-extrabold tracking-tight leading-[1.02] text-white"
+                  className="font-editorial text-3xl sm:text-4xl xl:text-[42px] font-extrabold tracking-tight leading-[1.08] text-white"
                 />
                 <motion.span
                   initial={{ scaleX: 0, originX: 0 }}

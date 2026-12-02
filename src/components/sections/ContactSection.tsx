@@ -34,13 +34,13 @@ export function ContactSection() {
           <AnimatedHeading
             text="LET'S BUILD SOMETHING"
             as="h2"
-            className="font-editorial text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white"
+            className="font-editorial text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white"
           />
           <AnimatedHeading
             text="EXTRAORDINARY."
             as="h2"
             delay={0.18}
-            className="font-editorial text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-red-500 mt-1"
+            className="font-editorial text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-red-500 mt-2"
           />
         </div>
 
