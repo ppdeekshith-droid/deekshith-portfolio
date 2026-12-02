@@ -37,7 +37,7 @@ export function ProjectCard({
     <motion.article
       initial={{ opacity: 0, y: 36 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
+      viewport={{ once: false, amount: 0.15 }}
       transition={{ duration: 0.9, delay, ease: EASE_EXPO }}
       className="group relative rounded-2xl bg-[#0a0a10]/90 border border-white/10 overflow-hidden transition-colors duration-500 hover:border-red-500/50"
     >
@@ -46,7 +46,7 @@ export function ProjectCard({
         className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-red-600 via-red-400 to-transparent z-20"
         initial={{ scaleX: 0, originX: 0 }}
         whileInView={{ scaleX: 1 }}
-        viewport={{ once: true, amount: 0.25 }}
+        viewport={{ once: false, amount: 0.2 }}
         transition={{ duration: 1.0, delay: delay + 0.15, ease: EASE_EXPO }}
       />
 
@@ -118,7 +118,7 @@ export function ProjectCard({
           <motion.div
             initial={{ clipPath: "inset(100% 0% 0% 0%)", scale: 1.06, opacity: 0 }}
             whileInView={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1, opacity: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 1.15, delay: delay + 0.1, ease: EASE_EXPO }}
             className="relative rounded-xl overflow-hidden border border-white/10 bg-[#050508] shadow-2xl transition-transform duration-700 ease-out group-hover:scale-[1.02]"
           >

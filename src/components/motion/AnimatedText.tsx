@@ -28,7 +28,7 @@ export function AnimatedText({
       initial="hidden"
       animate={onMount ? "visible" : undefined}
       whileInView={onMount ? undefined : "visible"}
-      viewport={onMount ? undefined : { once: true, amount: 0.3 }}
+      viewport={onMount ? undefined : { once: false, amount: 0.2 }}
       variants={{
         hidden: {},
         visible: {

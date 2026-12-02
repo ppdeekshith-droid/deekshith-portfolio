@@ -26,7 +26,7 @@ export function SectionTransition({
       id={id}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: false, amount: 0.08 }}
       transition={{ duration: 0.75, ease: EASE_EXPO }}
       className={`relative py-24 md:py-32 ${className}`}
     >
@@ -37,7 +37,7 @@ export function SectionTransition({
               className="absolute inset-y-0 left-0 bg-gradient-to-r from-red-600 via-red-500 to-transparent"
               initial={{ scaleX: 0, originX: 0 }}
               whileInView={{ scaleX: 1 }}
-              viewport={{ once: true, amount: 0.5 }}
+              viewport={{ once: false, amount: 0.3 }}
               transition={{ duration: 0.9, ease: EASE_EXPO }}
             />
           </div>

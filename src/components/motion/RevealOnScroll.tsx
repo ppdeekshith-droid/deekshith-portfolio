@@ -30,7 +30,7 @@ export function RevealOnScroll({
       className={className}
       initial={{ opacity: 0, y, scale }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.18 }}
+      viewport={{ once: false, amount: 0.15 }}
       transition={{ duration, delay, ease: EASE_EXPO }}
     >
       {children}

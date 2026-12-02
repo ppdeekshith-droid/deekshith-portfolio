@@ -48,7 +48,7 @@ export function SkillsSection() {
               key={skill.name}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.7, delay: idx * 0.07, ease: EASE_EXPO }}
               whileHover={{ y: -4 }}
               data-interactive
@@ -82,7 +82,7 @@ export function SkillsSection() {
                       className="h-full bg-gradient-to-r from-red-600 via-red-400 to-purple-500"
                       initial={{ scaleX: 0, originX: 0 }}
                       whileInView={{ scaleX: 1 }}
-                      viewport={{ once: true, amount: 0.3 }}
+                      viewport={{ once: false, amount: 0.2 }}
                       transition={{
                         duration: 0.9,
                         delay: 0.2 + idx * 0.08,

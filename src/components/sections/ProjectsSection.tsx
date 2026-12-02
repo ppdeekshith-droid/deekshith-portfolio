@@ -209,7 +209,7 @@ export function ProjectsSection() {
                       key={slot.time}
                       initial={{ opacity: 0, x: -10 }}
                       whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
+                      viewport={{ once: false }}
                       transition={{ duration: 0.5, delay: 0.25 + i * 0.12 }}
                       className="flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/10"
                     >

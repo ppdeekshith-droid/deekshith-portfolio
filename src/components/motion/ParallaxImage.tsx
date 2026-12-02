@@ -60,7 +60,7 @@ export function ParallaxImage({
                 opacity: 1,
               }
         }
-        viewport={onMount ? undefined : { once: true, amount: 0.25 }}
+        viewport={onMount ? undefined : { once: false, amount: 0.2 }}
         transition={{
           duration: 1.25,
           delay,

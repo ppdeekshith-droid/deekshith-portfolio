@@ -60,7 +60,7 @@ export function AnimatedHeading({
       initial="hidden"
       animate={onMount ? "visible" : undefined}
       whileInView={onMount ? undefined : "visible"}
-      viewport={onMount ? undefined : { once: true, amount: 0.35 }}
+      viewport={onMount ? undefined : { once: false, amount: 0.2 }}
       aria-label={text}
     >
       {words.map((word, wIdx) => (
