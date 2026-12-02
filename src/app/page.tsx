@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { CustomCursor } from "@/components/motion/CustomCursor";
+import { ScrollToTop } from "@/components/motion/ScrollToTop";
 import { Navbar } from "@/components/sections/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
@@ -68,6 +69,9 @@ export default function HomePage() {
 
           {/* Navigation */}
           <Navbar />
+
+          {/* Floating Scroll-to-Top Arrow */}
+          <ScrollToTop />
 
           {/* Main Content */}
           <main className="relative z-20">
